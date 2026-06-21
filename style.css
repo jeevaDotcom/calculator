@@ -1,0 +1,430 @@
+/* ================================================
+   style.css — Simple Calculator Styles
+   Author: Intern Project
+   Description: Clean, soft-colored calculator UI
+   ================================================ */
+
+
+/* -----------------------------------------------
+   1. CSS RESET & BASE STYLES
+   Reset browser defaults so everything looks
+   consistent across all browsers.
+----------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Makes width/height include padding and border */
+}
+
+/* Root variables — easy to change the color theme from one place */
+:root {
+  --bg-color: #f0f4f8;          /* Light grayish-blue page background */
+  --calc-bg: #ffffff;           /* White calculator card */
+  --display-bg: #1e2a3a;        /* Dark navy for the display area */
+  --display-text: #ffffff;      /* White text on display */
+  --expression-text: #94a3b8;   /* Muted text for expression line */
+
+  --btn-number-bg: #f8fafc;     /* Very light number buttons */
+  --btn-number-text: #1e293b;   /* Dark text on number buttons */
+  --btn-number-hover: #e2e8f0;  /* Slightly darker on hover */
+
+  --btn-operator-bg: #e8f0fe;   /* Soft blue for operators */
+  --btn-operator-text: #3b5bdb; /* Blue text */
+  --btn-operator-hover: #d0e0ff;
+
+  --btn-special-bg: #fef3c7;    /* Soft yellow for special buttons (C, %, ⌫) */
+  --btn-special-text: #92400e;  /* Brown-ish text */
+  --btn-special-hover: #fde68a;
+
+  --btn-equals-bg: #3b5bdb;     /* Bold blue for equals */
+  --btn-equals-text: #ffffff;
+  --btn-equals-hover: #2f4ac7;
+
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Subtle card shadow */
+  --radius-card: 20px;          /* Rounded corners for the calculator card */
+  --radius-btn: 12px;           /* Rounded corners for buttons */
+  --font: 'Poppins', sans-serif;
+}
+
+
+/* -----------------------------------------------
+   2. PAGE BODY
+----------------------------------------------- */
+body {
+  font-family: var(--font);
+  background-color: var(--bg-color);
+
+  /* Center everything on the page */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  /* Subtle gradient background instead of flat color */
+  background: linear-gradient(135deg, #e8f0fe 0%, #f0f4f8 50%, #fef3c7 100%);
+}
+
+
+/* -----------------------------------------------
+   3. PAGE WRAPPER
+   Holds the title, calculator, and history
+----------------------------------------------- */
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 380px; /* Limit overall width on large screens */
+}
+
+/* Page title above the calculator */
+.page-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #3b5bdb;
+  letter-spacing: 0.5px;
+}
+
+
+/* -----------------------------------------------
+   4. CALCULATOR CARD
+----------------------------------------------- */
+.calculator-container {
+  background-color: var(--calc-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  overflow: hidden;          /* So display area corners are rounded too */
+  width: 100%;
+  transition: transform 0.2s ease; /* Slight lift effect on load */
+}
+
+
+/* -----------------------------------------------
+   5. DISPLAY SECTION
+   The screen at the top showing numbers
+----------------------------------------------- */
+.display-section {
+  background-color: var(--display-bg);
+  padding: 20px 24px 16px 24px;
+  text-align: right;         /* Numbers align to the right like a real calc */
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+/* Small line showing the full expression: e.g. "25 + 5 =" */
+.expression-display {
+  font-size: 0.85rem;
+  color: var(--expression-text);
+  min-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+/* Main large number display */
+.main-display {
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--display-text);
+  letter-spacing: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: font-size 0.15s ease; /* Shrinks font if number gets long */
+}
+
+/* When number is very long, make it smaller */
+.main-display.small-text {
+  font-size: 1.6rem;
+}
+
+.main-display.error-text {
+  font-size: 1.2rem;
+  color: #f87171; /* Red color for errors */
+}
+
+
+/* -----------------------------------------------
+   6. BUTTON GRID
+   4-column grid layout for all buttons
+----------------------------------------------- */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+  gap: 10px;
+  padding: 16px;
+  background-color: #f8fafc; /* Slightly different from card background */
+}
+
+
+/* -----------------------------------------------
+   7. BUTTON BASE STYLES
+   Shared styles for ALL buttons
+----------------------------------------------- */
+.btn {
+  font-family: var(--font);
+  font-size: 1.1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 18px 10px;
+  cursor: pointer;
+  outline: none;
+
+  /* Smooth hover and click transitions */
+  transition: background-color 0.15s ease,
+              transform 0.1s ease,
+              box-shadow 0.15s ease;
+
+  /* Subtle shadow under each button */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  /* Make sure button text is always centered */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hover effect — slight lift */
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Click/press effect — press down */
+.btn:active {
+  transform: translateY(0px) scale(0.96);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Animated pop class — added by JavaScript on click */
+.btn.pop {
+  animation: popAnim 0.15s ease;
+}
+
+@keyframes popAnim {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.93); }
+  100% { transform: scale(1); }
+}
+
+
+/* -----------------------------------------------
+   8. BUTTON TYPES
+   Different colors for number, operator, special, equals
+----------------------------------------------- */
+
+/* Number buttons: 0-9 and decimal */
+.btn-number {
+  background-color: var(--btn-number-bg);
+  color: var(--btn-number-text);
+}
+.btn-number:hover {
+  background-color: var(--btn-number-hover);
+}
+
+/* Operator buttons: +, −, ×, ÷ */
+.btn-operator {
+  background-color: var(--btn-operator-bg);
+  color: var(--btn-operator-text);
+  font-size: 1.3rem;
+}
+.btn-operator:hover {
+  background-color: var(--btn-operator-hover);
+}
+
+/* Special buttons: C, ⌫, %, +/− */
+.btn-special {
+  background-color: var(--btn-special-bg);
+  color: var(--btn-special-text);
+}
+.btn-special:hover {
+  background-color: var(--btn-special-hover);
+}
+
+/* Equals button: spans and is bold blue */
+.btn-equals {
+  background-color: var(--btn-equals-bg);
+  color: var(--btn-equals-text);
+  font-size: 1.4rem;
+  font-weight: 600;
+
+  /* Small glow effect on the equals button */
+  box-shadow: 0 4px 14px rgba(59, 91, 219, 0.3);
+}
+.btn-equals:hover {
+  background-color: var(--btn-equals-hover);
+  box-shadow: 0 6px 18px rgba(59, 91, 219, 0.4);
+}
+
+
+/* -----------------------------------------------
+   9. HISTORY SECTION
+   Shown below the calculator
+----------------------------------------------- */
+.history-container {
+  background-color: var(--calc-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  width: 100%;
+  padding: 16px;
+  max-height: 220px;           /* Limit height so it scrolls */
+  overflow-y: auto;            /* Scroll if history gets long */
+}
+
+/* Custom scrollbar styling */
+.history-container::-webkit-scrollbar {
+  width: 5px;
+}
+.history-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* Header row with title and clear button */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.history-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Small "Clear" button for history */
+.clear-history-btn {
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #ef4444;
+  background: none;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.clear-history-btn:hover {
+  background-color: #fef2f2;
+}
+
+/* The list of history items */
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Single history entry */
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #475569;
+  transition: background-color 0.15s ease;
+
+  /* Slide-in animation for new history entries */
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.history-item:hover {
+  background-color: #e8f0fe;
+}
+
+/* The expression part: "25 + 5" */
+.history-expr {
+  color: #64748b;
+}
+
+/* The result part: "= 30" */
+.history-result {
+  font-weight: 600;
+  color: #3b5bdb;
+}
+
+/* Message shown when there's no history */
+.no-history-msg {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  text-align: center;
+  padding: 10px 0;
+  list-style: none;
+}
+
+
+/* -----------------------------------------------
+   10. RESPONSIVE DESIGN
+   Adjust sizes for smaller screens (mobile)
+----------------------------------------------- */
+@media (max-width: 420px) {
+
+  .page-wrapper {
+    max-width: 100%;
+    gap: 14px;
+  }
+
+  .page-title {
+    font-size: 1.2rem;
+  }
+
+  .main-display {
+    font-size: 2rem;
+  }
+
+  .btn {
+    font-size: 1rem;
+    padding: 15px 8px;
+  }
+
+  .btn-operator {
+    font-size: 1.15rem;
+  }
+
+  .button-grid {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .history-container {
+    max-height: 180px;
+  }
+}
+
+@media (max-width: 320px) {
+  .main-display {
+    font-size: 1.7rem;
+  }
+
+  .btn {
+    padding: 13px 6px;
+    font-size: 0.9rem;
+  }
+}

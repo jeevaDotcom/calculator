@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Calculator</title>
+
+    <!-- Link to our external CSS file -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts - using Poppins for a clean, modern look -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+
+    <!-- ==============================
+         MAIN WRAPPER - Centers everything on screen
+    ================================= -->
+    <div class="page-wrapper">
+
+      <!-- Page heading -->
+      <h1 class="page-title">🧮 Simple Calculator</h1>
+
+      <!-- ==============================
+           CALCULATOR CONTAINER
+      ================================= -->
+      <div class="calculator-container">
+
+        <!-- ==============================
+             DISPLAY SECTION
+             Shows current input and result
+        ================================= -->
+        <div class="display-section">
+
+          <!-- Shows the expression being typed (e.g. "25 + 5") -->
+          <div id="expression-display" class="expression-display">
+            &nbsp;
+          </div>
+
+          <!-- Main input/result area -->
+          <div id="main-display" class="main-display">0</div>
+
+        </div>
+
+        <!-- ==============================
+             BUTTON GRID SECTION
+        ================================= -->
+        <div class="button-grid">
+
+          <!-- ROW 1: Clear, Backspace, Percent, Divide -->
+          <button class="btn btn-special" id="btn-clear" title="Clear All (Escape)">C</button>
+          <button class="btn btn-special" id="btn-backspace" title="Backspace (Delete)">⌫</button>
+          <button class="btn btn-special" id="btn-percent" title="Percentage (%)">%</button>
+          <button class="btn btn-operator" id="btn-divide" title="Divide (/)">÷</button>
+
+          <!-- ROW 2: 7, 8, 9, Multiply -->
+          <button class="btn btn-number" id="btn-7">7</button>
+          <button class="btn btn-number" id="btn-8">8</button>
+          <button class="btn btn-number" id="btn-9">9</button>
+          <button class="btn btn-operator" id="btn-multiply" title="Multiply (*)">×</button>
+
+          <!-- ROW 3: 4, 5, 6, Subtract -->
+          <button class="btn btn-number" id="btn-4">4</button>
+          <button class="btn btn-number" id="btn-5">5</button>
+          <button class="btn btn-number" id="btn-6">6</button>
+          <button class="btn btn-operator" id="btn-subtract" title="Subtract (-)">−</button>
+
+          <!-- ROW 4: 1, 2, 3, Add -->
+          <button class="btn btn-number" id="btn-1">1</button>
+          <button class="btn btn-number" id="btn-2">2</button>
+          <button class="btn btn-number" id="btn-3">3</button>
+          <button class="btn btn-operator" id="btn-add" title="Add (+)">+</button>
+
+          <!-- ROW 5: Toggle sign, 0, Decimal, Equals -->
+          <button class="btn btn-special" id="btn-toggle-sign" title="Toggle positive/negative">+/−</button>
+          <button class="btn btn-number" id="btn-0">0</button>
+          <button class="btn btn-special" id="btn-decimal" title="Decimal (.)">.</button>
+          <button class="btn btn-equals" id="btn-equals" title="Calculate (Enter)">=</button>
+
+        </div>
+
+      </div><!-- end .calculator-container -->
+
+      <!-- ==============================
+           HISTORY SECTION
+           Shows past calculations
+      ================================= -->
+      <div class="history-container">
+
+        <div class="history-header">
+          <h2 class="history-title">📋 History</h2>
+          <!-- Button to clear all history entries -->
+          <button id="btn-clear-history" class="clear-history-btn" title="Clear history">Clear</button>
+        </div>
+
+        <!-- History list - entries added by JavaScript -->
+        <ul id="history-list" class="history-list">
+          <!-- Default message shown when no history yet -->
+          <li class="no-history-msg" id="no-history-msg">No calculations yet.</li>
+        </ul>
+
+      </div><!-- end .history-container -->
+
+    </div><!-- end .page-wrapper -->
+
+    <!-- Link to our JavaScript file - placed at bottom so HTML loads first -->
+    <script src="script.js"></script>
+
+  </body>
+</html>
